@@ -162,7 +162,7 @@ export default function App() {
 
           <div className="mb-3 pt-2">
             <h6 className="text-uppercase opacity-75 small">Scanner</h6>
-            <button className="btn btn-warning w-100 my-2" onClick={startScanner}>
+            <button className="btn btn-primary w-100 my-2" onClick={startScanner}>
               Iniciar Scanner
             </button>
             <button className="btn btn-danger w-100 mt-2" onClick={stopScanner}>
