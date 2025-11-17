@@ -1,0 +1,179 @@
+/* App.css - sidebar ocupa toda a tela no mobile e é rolável internamente */
+:root {
+  --bg-dark: #0c3c53;
+  --bg-mid: #1B4C64;
+  --bg-green: #3F9442;
+}
+
+/* Root layout: mobile = column (sidebar acima), desktop = row */
+.app-root {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .app-root {
+    flex-direction: row;
+  }
+}
+
+
+
+/* SIDEBAR - desktop: fixed width column on left */
+.sidebar {
+  background: #212529; /* same as Bootstrap bg-dark */
+  color: #fff;
+  width: 260px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* inner padding container so we can control scroll separately */
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem;
+}
+
+.header-form {
+  /* Aplicando o gradiente */
+  background: linear-gradient(to right, var(--bg-dark), var(--bg-mid), var(--bg-green));
+}
+
+.header-sideBar {
+  /* Aplicando o gradiente */
+background: linear-gradient(to bottom, var(--bg-dark), var(--bg-mid), var(--bg-green));
+}
+
+.bgDash{
+  background-color: #fff !important;
+}
+
+/* make sidebar scrollable on mobile if content overflows */
+@media (max-width: 767.98px) {
+  .sidebar {
+    width: 100%;
+    min-height: 100vh; /* cover whole viewport */
+    position: relative; /* stays in normal flow above content */
+    overflow-y: auto; /* scroll internal */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar-inner {
+    height: 100vh;
+    box-sizing: border-box;
+  }
+
+  /* content should appear below the sidebar when mobile */
+  .content {
+    padding-top: 1rem;
+  }
+}
+
+/* reader box sizing */
+.reader-box {
+  width: 100%;
+  max-width: 360px;
+  min-height: 260px;
+  margin: 0 auto;
+}
+
+/* keep cards and table responsive */
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* small niceties */
+.card h6 {
+  margin: 0 0 8px 0;
+}
+.table-modern {
+  border-radius: 10px;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+}
+
+.table-modern thead th {
+  background: #f0f0f0;
+  font-weight: 600;
+  white-space: normal !important;
+}
+
+
+.table-modern thead th {
+  background: #f0f0f0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-modern tbody tr:hover {
+  background-color: #f7f7f7;
+}
+
+.table-modern td,
+.table-modern th {
+  padding: 12px 14px !important;
+  vertical-align: middle;
+}
+
+/* MODO MOBILE: transformar linhas em cards */
+@media (max-width: 768px) {
+  .table-modern thead {
+    display: none; /* Remove cabeçalho */
+  }
+
+  .table-modern tr {
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid #dedede;
+    border-radius: 10px;
+    padding: 10px;
+    background: white;
+  }
+
+  .table-modern td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 6px !important;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .table-modern td:last-child {
+    border-bottom: none;
+  }
+
+  .table-modern td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #555;
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 1400px) {
+  table {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  tbody tr td {
+    display: flex;
+    justify-content: space-between;
+    padding: .75rem;
+  }
+
+  tbody tr td::before {
+    content: attr(data-label);
+    font-weight: bold;
+  }
+}
